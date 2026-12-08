@@ -79,10 +79,12 @@ proxy-groups:
 ${groups}
 
 rules:
+  - DOMAIN-SUFFIX,xn--ngstr-lra8j.com,select
+  - DOMAIN-SUFFIX,services.googleapis.cn,select
+  - GEOSITE,geolocation-!cn,select	
   - GEOSITE,CN,DIRECT
   - GEOIP,CN,DIRECT
   - GEOSITE,steam@cn,DIRECT   
-  - GEOSITE,geolocation-!cn,select
   - IP-CIDR,10.0.0.0/8,DIRECT
   - IP-CIDR,172.16.0.0/12,DIRECT
   - IP-CIDR,192.168.0.0/16,DIRECT
