@@ -80,7 +80,7 @@ ${groups}
 
 rules:
   - DOMAIN-SUFFIX,xn--ngstr-lra8j.com,select
-  - DOMAIN-SUFFIX,services.googleapis.cn,select
+  - DOMAIN-SUFFIX,googleapis.cn,select
   - GEOSITE,geolocation-!cn,select	
   - GEOSITE,CN,DIRECT
   - GEOIP,CN,DIRECT
