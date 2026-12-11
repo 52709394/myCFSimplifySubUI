@@ -21,8 +21,8 @@ export async function _3xuiConfig(env) {
         let isCF = false
         let ips = []
 
-       //console.log( JSON.stringify(data));
-       
+        //console.log( JSON.stringify(data));
+
 
         if (SubConfig.node_cf === "true") {
             let cached = await env.sub_data.get("ipData");
@@ -126,7 +126,7 @@ export async function _3xuiConfig(env) {
                 nodes = SubConfig.all_user.nodes
             }
 
-            if (SubConfig.none_atuo_select === "true") {
+            if (SubConfig.node_atuo_select === "true") {
                 autoSelect = true
             }
 
@@ -164,6 +164,8 @@ export async function _3xuiConfig(env) {
                 let model = ""
 
                 let isBase64 = true
+
+                let none = user.email
 
                 const up = formatBytes(stats[`${user.email}`]?.up)
 
@@ -234,12 +236,12 @@ export async function _3xuiConfig(env) {
                     nodes = []
                 }
 
-                if (SubConfig.users_obj[`${user.email}`]?.none_atuo_select === "true" &&
+                if (SubConfig.users_obj[`${user.email}`]?.node_atuo_select === "true" &&
                     nodes.length
                 ) {
                     autoSelect = true
-                } else if (SubConfig.none_atuo_select === "true" &&
-                    SubConfig.users_obj[`${user.email}`]?.none_atuo_select != "true" &&
+                } else if (SubConfig.node_atuo_select === "true" &&
+                    SubConfig.users_obj[`${user.email}`]?.node_atuo_select != "true" &&
                     nodes.length
                 ) {
                     autoSelect = true
@@ -276,7 +278,10 @@ export async function _3xuiConfig(env) {
                 // } else if (SubConfig.none_back != null) {
                 //     back = SubConfig.none_back;
                 // }
-
+                if (SubConfig.users_obj[`${user.email}`]?.none != null &&
+                    SubConfig.users_obj[`${user.email}`]?.none != "") {
+                    none = SubConfig.users_obj[`${user.email}`].none
+                }
 
                 if (typeof SubConfig.users_obj[`${user.email}`] === 'object' &&
                     SubConfig.users_obj[`${user.email}`] != null
@@ -285,7 +290,7 @@ export async function _3xuiConfig(env) {
                 } else {
                     newUsers[`${user.email}`] = {
                         "enable": null,
-                        "none_atuo_select": null,
+                        "node_atuo_select": null,
                         "proxurl_not_base64": null,
                         "node_cf": null,
                         "addr": null,
@@ -294,6 +299,7 @@ export async function _3xuiConfig(env) {
                         "security": null,
                         "sni": null,
                         "isInsecure": null,
+                        "none": none,
                         "nodes": []
                     }
                 }
@@ -319,7 +325,7 @@ export async function _3xuiConfig(env) {
                         "pbk": pbk,
                         "sid": sid,
                         "fp": fp,
-                        "none": `${front}${user.email}${back}`,
+                        "none": `${front}${none}${back}`,
                         "nodes": nodes
                     }
 
@@ -344,7 +350,7 @@ export async function _3xuiConfig(env) {
                                     "addr": ips[i].addr,
                                     "port": ips[i].port,
                                     "sni": sni,
-                                    "none": `${front}${user.email}${back}-${i}`
+                                    "none": `${front}${none}${back}-${i}`
                                 })
                             }
                         }
@@ -371,7 +377,7 @@ export async function _3xuiConfig(env) {
                         "sni": sni,
                         "isInsecure": isInsecure,
                         "fp": fp,
-                        "none": `${front}${user.email}${back}${l}`,
+                        "none": `${front}${none}${back}${l}`,
                         "nodes": nodes
                     }
                 }

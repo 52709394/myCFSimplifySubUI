@@ -160,7 +160,7 @@ export function getSingBoxData(config, modus) {
             if (isNotes &&
                 typeof SubConfig.users_notes[`${tag}`] === 'object') {
 
-                if (SubConfig.users_notes[`${tag}`].none_atuo_select === "true") {
+                if (SubConfig.users_notes[`${tag}`].node_atuo_select === "true") {
                     autoSelect = "true"
                 }
 
@@ -193,7 +193,7 @@ export function getSingBoxData(config, modus) {
                 typeof SubConfig.users_notes[`${tag}`] != 'object') {
 
                 newNotes[`${tag}`] = {
-                    "none_atuo_select": null,
+                    "node_atuo_select": null,
                     "node_cf": "null",
                     "addr": null,
                     "port": null,
@@ -225,6 +225,7 @@ export function getSingBoxData(config, modus) {
                 let password
                 let notBase64 = "false"
                 let enable = "true"
+                let none = user.name;
 
                 if (protocol === "naive") {
                     name = user.username
@@ -249,14 +250,19 @@ export function getSingBoxData(config, modus) {
                     for (const user of users) {
                         if (user.name === name) {
 
-                             if (user.enable === "false") {
+                            if (user.enable === "false") {
                                 enable = "false"
                             }
 
                             if (user.proxurl_not_base64 === "true") {
                                 notBase64 = "true"
                             }
-                            
+
+                            if (user.none != null &&
+                                user.none != "") {
+                                none = user.none
+                            }
+
                             const re = new RegExp("^\/[a-zA-Z0-9\/]{6,}\/" + user.name + "\.$");
 
                             if (re.test(user.sub_url)) {
@@ -273,10 +279,11 @@ export function getSingBoxData(config, modus) {
 
                     newUsers.push({
                         "name": name,
-                        "enable":enable,
+                        "enable": enable,
                         "proxurl_not_base64": notBase64,
-                        "nodes": nodes,
-                        "sub_url": sub_url
+                        "sub_url": sub_url,
+                        "none": none,
+                        "nodes": nodes
                     })
 
                 }
@@ -288,7 +295,7 @@ export function getSingBoxData(config, modus) {
                         "up": "暂无",
                         "down": "暂无",
                         "sub_url": sub_url,
-                        "none_atuo_select": autoSelect,
+                        "node_atuo_select": autoSelect,
                         "node_cf": isCF,
                         "proxurl_not_base64": notBase64,
                         "addr": addr,
@@ -306,7 +313,7 @@ export function getSingBoxData(config, modus) {
                         "sid": sid,
                         "isInsecure": isInsecure,
                         "fp": null,
-                        "none": `${front}${name}${back}`,
+                        "none": `${front}${none}${back}`,
                         "nodes": nodes
                     }
                 )

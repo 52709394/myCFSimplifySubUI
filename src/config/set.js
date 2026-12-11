@@ -263,13 +263,14 @@ export function renewConfig(obj) {
             users_obj[`${key}`] = {
                 "enable": obj.users_obj[`${key}`].enable,
                 "node_cf": obj.users_obj[`${key}`].node_cf,
-                "none_atuo_select": obj.users_obj[`${key}`].none_atuo_select,
+                "node_atuo_select": obj.users_obj[`${key}`].node_atuo_select,
                 "proxurl_not_base64": obj.users_obj[`${key}`].proxurl_not_base64,
                 "addr": obj.users_obj[`${key}`].addr,
                 "port": obj.users_obj[`${key}`].port,
                 "ports": obj.users_obj[`${key}`].ports,
                 "sni": obj.users_obj[`${key}`].sni,
                 "security": obj.users_obj[`${key}`].security,
+                "none": obj.users_obj[`${key}`].none,
                 "nodes": nodes
             }
 
@@ -369,7 +370,7 @@ export function renewConfig(obj) {
                     "name": user.name,
                     "enable": user.enable,
                     "sub_url": user.sub_url,
-                    "none_atuo_select": user.none_atuo_select,
+                    "node_atuo_select": user.node_atuo_select,
                     "node_cf": user.node_cf,
                     "proxurl_not_base64": user.proxurl_not_base64,
                     "addr": user.addr,
@@ -431,8 +432,9 @@ export function renewConfig(obj) {
                         "name": user.name,
                         "enable": user.enable,
                         "proxurl_not_base64": user.proxurl_not_base64,
-                        "nodes": user.nodes,
-                        "sub_url": user.sub_url
+                        "sub_url": user.sub_url,
+                        "none": user.none,
+                        "nodes": user.nodes
                     }
                 )
             }
@@ -451,7 +453,7 @@ export function renewConfig(obj) {
             }
 
             users_notes[`${key}`] = {
-                "none_atuo_select": obj.users_notes[`${key}`].none_atuo_select,
+                "node_atuo_select": obj.users_notes[`${key}`].node_atuo_select,
                 "node_cf": obj.users_notes[`${key}`].node_cf,
                 "addr": obj.users_notes[`${key}`].addr,
                 "port": obj.users_notes[`${key}`].port,
@@ -489,13 +491,13 @@ export function renewConfig(obj) {
         "web_password": obj.web_password,
         "user_password": obj.user_password,
         "cookie_name": obj.cookie_name,
-        "cookie_value":obj.cookie_value,
+        "cookie_value": obj.cookie_value,
         "proxy_model": obj.proxy_model,
         "proxy_url": obj.proxy_url,
         "proxy_key": obj.proxy_key,
         "node_cf": obj.node_cf,
         "cf_ips_url": obj.cf_ips_url,
-        "none_atuo_select": obj.none_atuo_select,
+        "node_atuo_select": obj.node_atuo_select,
         "none_front": obj.none_front,
         "none_back": obj.none_back,
         "all_user": {
@@ -566,9 +568,9 @@ export function originConfig() {
             "cf_ips_url 说明1": "'cf'优化ip库地址",
             "cf_ips_url 说明2": "'cf'优化ip库格式(每行): '地址 , 端口' ",
             "cf_ips_url": null,
-            "none_atuo_select 说明1": " 'singbox','clash'节点自动切换模式,使用字串布尔值启用手动模式",
-            "none_atuo_select 说明2": "'并且在 用户的'nodes'字段设置多节点",
-            "none_atuo_select": null,
+            "node_atuo_select 说明1": " 'singbox','clash'节点自动切换模式,使用字串布尔值启用手动模式",
+            "node_atuo_select 说明2": "'并且在 用户的'nodes'字段设置多节点",
+            "node_atuo_select": null,
             "none_front 说明1": "节点名前置补充",
             "none_front 说明2": "例如:'3x-ui' 的 'email'为'john','none_front'为'us-'输出结果'us-john'",
             "none_front 说明3": "手动模式不支持",
@@ -628,8 +630,8 @@ export function originConfig() {
                     "enable": null,
                     "node_cf 说明": "'cf'优化模式开启并且全局也开启,使用字串布尔值启用",
                     "node_cf": null,
-                    "none_atuo_select 说明": "参考全局说明,可单独开启,使用字串布尔值启用",
-                    "none_atuo_select": null,
+                    "node_atuo_select 说明": "参考全局说明,可单独开启,使用字串布尔值启用",
+                    "node_atuo_select": null,
                     "proxurl_not_base64 说明": "订阅链接不用base64,使用字串布尔值启用",
                     "proxurl_not_base64":null,
                     "addr 说明": "单独设置,参考'all_user.addr'说明",

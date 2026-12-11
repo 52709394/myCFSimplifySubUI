@@ -1,7 +1,11 @@
 export function responseURL(str, CType = "text/html") {
 	return new Response(
 		str,
-		{ headers: { "Content-Type": CType } }
+		{
+			headers: {
+				"Content-Type": `${CType}; charset=UTF-8`,
+			}
+		}
 	);
 }
 

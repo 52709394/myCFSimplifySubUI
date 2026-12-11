@@ -102,9 +102,7 @@ rules:
       noArrayIndent: false,
       skipInvalid: true
     });
-    return responseURL(formattedYaml, {
-      headers: { 'Content-Type': 'application/json' }
-    });
+    return responseURL(formattedYaml, "application/json");
   } catch (e) {
     return nginx();
   }

@@ -121,7 +121,7 @@ export function getXrayData(config, modus) {
 
             if (SubConfig.all_user?.manual_write === "true") {
 
-                if (SubConfig.none_atuo_select === "true") {
+                if (SubConfig.node_atuo_select === "true") {
                     autoSelect = "true"
                 }
 
@@ -155,7 +155,7 @@ export function getXrayData(config, modus) {
             if (isNotes &&
                 typeof SubConfig.users_notes[`${tag}`] === 'object') {
 
-                if (SubConfig.users_notes[`${tag}`].none_atuo_select === "true") {
+                if (SubConfig.users_notes[`${tag}`].node_atuo_select === "true") {
                     autoSelect = "true"
                 }
 
@@ -189,7 +189,7 @@ export function getXrayData(config, modus) {
                 typeof SubConfig.users_notes[`${tag}`] != 'object') {
 
                 newNotes[`${tag}`] = {
-                    "none_atuo_select": null,
+                    "node_atuo_select": null,
                     "node_cf": null,
                     "addr": null,
                     "port": null,
@@ -222,10 +222,11 @@ export function getXrayData(config, modus) {
                 let password
                 let notBase64 = "false"
                 let enable = "true"
+                let none = user.email;
 
                 if (protocol === "hysteria") {
                     password = user.auth
-                }else{
+                } else {
                     password = user.password
                 }
 
@@ -240,13 +241,18 @@ export function getXrayData(config, modus) {
 
                     for (const user of users) {
                         if (user.name === name) {
-                            
+
                             if (user.enable === "false") {
                                 enable = "false"
                             }
 
                             if (user.proxurl_not_base64 === "true") {
                                 notBase64 = "true"
+                            }
+
+                            if (user.none != null &&
+                                user.none != "") {
+                                none = user.none
                             }
 
                             const re = new RegExp("^\/[a-zA-Z0-9\/]{6,}\/" + user.name + "\.$");
@@ -267,8 +273,9 @@ export function getXrayData(config, modus) {
                         "name": name,
                         "enable": enable,
                         "proxurl_not_base64": notBase64,
-                        "nodes": nodes,
-                        "sub_url": sub_url
+                        "sub_url": sub_url,
+                        "none": none,
+                        "nodes": nodes
                     })
 
                 }
@@ -281,7 +288,7 @@ export function getXrayData(config, modus) {
                         "up": "暂无",
                         "down": "暂无",
                         "sub_url": sub_url,
-                        "none_atuo_select": autoSelect,
+                        "node_atuo_select": autoSelect,
                         "node_cf": isCF,
                         "proxurl_not_base64": notBase64,
                         "addr": addr,
@@ -298,7 +305,7 @@ export function getXrayData(config, modus) {
                         "sid": sid,
                         "isInsecure": isInsecure,
                         "fp": null,
-                        "none": `${front}${name}${back}`,
+                        "none": `${front}${none}${back}`,
                         "nodes": nodes
                     }
                 )

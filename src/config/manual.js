@@ -70,8 +70,8 @@ export async function manualConfig(env) {
         }
 
         if (Array.isArray(nodes)) {
-            if ((user.none_atuo_select === "true" ||
-                SubConfig.none_atuo_select === "true") &&
+            if ((user.node_atuo_select === "true" ||
+                SubConfig.node_atuo_select === "true") &&
                 nodes.length
             ) {
                 autoSelect = true
